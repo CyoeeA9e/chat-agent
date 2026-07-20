@@ -1,0 +1,26 @@
+[package]
+name = "botchat-server"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "server"
+path = "src/main.rs"
+
+[dependencies]
+base64.workspace = true
+botchat-sdk.workspace = true
+ed25519-dalek.workspace = true
+hex.workspace = true
+rand_core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt-multi-thread", "sync"] }
+uuid.workspace = true
+
+[dev-dependencies]
+chacha20poly1305.workspace = true
+x25519-dalek = { workspace = true, features = ["getrandom", "static_secrets"] }

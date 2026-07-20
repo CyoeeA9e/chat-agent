@@ -1,0 +1,30 @@
+[package]
+name = "botchat-client"
+version.workspace = true
+description = "BotChat GUI client running in Tauri"
+authors.workspace = true
+edition.workspace = true
+
+[lib]
+name = "botchat_client_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "client"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+base64.workspace = true
+botchat-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri.workspace = true
+tauri-plugin-opener.workspace = true
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+uuid = { workspace = true, features = ["v4"] }
+
+[dev-dependencies]
+botchat-server.workspace = true
